@@ -41,9 +41,10 @@ const WHATSAPP = '918896080971';                 // country code + number, digit
 const INSTAGRAM = 'maaprintingandadvertising';
 const MAP_LINK = 'https://maps.app.goo.gl/TFPzY5E8fziLNMPf6';  // "रास्ता देखें" buttons open this
 const MAP_PIN = '25.3708164,81.8371144';                       // latitude,longitude for the map on the page
+const MAP_NAME = 'Maa Printing And Advertising';               // the shop's name on Google Maps, shown on the pin
 ```
 
-Every call button, WhatsApp link, Instagram link and the map use these values. To get `MAP_PIN`, open the shop in Google Maps: the two numbers after `@` in the address bar are the latitude and longitude.
+Every call button, WhatsApp link, Instagram link and the map use these values. To get `MAP_PIN`, open the shop in Google Maps: the two numbers after `@` in the address bar are the latitude and longitude. `MAP_NAME` must match the shop's name on Google Maps, so the map shows that name on the pin.
 
 ## Run it on your computer
 
