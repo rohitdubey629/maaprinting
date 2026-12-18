@@ -172,8 +172,28 @@ html[data-theme=cream] .nav-shell .logo-dark{display:block}
 .glowbox small{display:block;white-space:nowrap;margin-top:1cqw;font-size:2.5cqw;font-weight:800;letter-spacing:.08em}
 @keyframes glowOn{0%{filter:brightness(.35)}100%{filter:none;box-shadow:0 0 0 .3cqw rgba(255,255,255,.08),0 0 6cqw rgba(255,236,170,.55),0 2cqw 4cqw rgba(0,0,0,.5)}}
 .floor{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6)),linear-gradient(90deg,#1b1310,#2a1d15,#1b1310)}
-.vcard{position:absolute;left:-10%;bottom:-7%;width:41%;aspect-ratio:1206/722;border-radius:2.6cqw;overflow:hidden;background:#0b0d14;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);transform:rotate(-9deg);animation:fadeup 1s 1.2s var(--ease) both,floaty 6s 2.4s ease-in-out infinite}
-.vcard img{width:100%;height:100%;object-fit:cover}
+.vcard{position:absolute;width:34%;aspect-ratio:1206/722;border-radius:2.6cqw;overflow:hidden;background:#0b0d14;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);animation:fadeup 1s 1.2s var(--ease) both,floaty 6s 2.4s ease-in-out infinite}
+/* right card: kept clear of the MAA letters (they end at about 74% of the wall) */
+.vcard.v1{right:-15%;top:16%;width:38%;aspect-ratio:3/2}
+@media (max-width:1359px){.vcard.v1{right:-3%;width:26%}}
+.vcard.v1 img{width:100%;height:100%;object-fit:cover}
+/* colour swatch fan (bottom-left). Hover (or tap on phones) spreads it, shows the letters, sprays ink and pops a tag */
+.swatch{position:absolute;left:-1%;bottom:-6%;width:30cqw;height:34cqw;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .7s var(--ease);animation:fadeup 1s 1.5s var(--ease) backwards,nudge 7s 5s ease-in-out infinite}
+.swatch i{position:absolute;left:calc(50% - 3.9cqw);bottom:1.5cqw;width:7.8cqw;height:30cqw;border-radius:1.2cqw;background:linear-gradient(180deg,var(--sw) 0 74%,#fff 74%);box-shadow:0 1.2cqw 2.6cqw rgba(0,0,0,.45),inset 0 0 0 .2cqw rgba(0,0,0,.08);transform-origin:50% calc(100% - 3.6cqw);transform:rotate(var(--r));transition:transform .75s var(--ease) calc(var(--n) * 45ms),box-shadow .5s;animation:fanOpen 1.3s 1.9s var(--ease) backwards}
+.swatch i::before{content:attr(data-l);position:absolute;left:50%;top:1.4cqw;width:4.4cqw;height:4.4cqw;margin-left:-2.2cqw;border-radius:50%;background:#fff;color:#14161F;display:flex;align-items:center;justify-content:center;font:800 2.2cqw/1 'Baloo 2','Manrope',sans-serif;font-style:normal;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.25);opacity:0;transform:rotate(calc(-1 * var(--r2))) scale(.3);transition:opacity .35s,transform .5s var(--ease);transition-delay:calc(.25s + var(--n) * 60ms)}
+.swatch b{position:absolute;left:calc(50% - 1.5cqw);bottom:3.6cqw;width:3cqw;height:3cqw;margin-bottom:-1.5cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a4a9b2 55%,#5b6069);box-shadow:0 .3cqw .6cqw rgba(0,0,0,.5);z-index:1}
+.swatch .ink{position:absolute;left:calc(50% - 1.5cqw);bottom:2.2cqw;width:3cqw;height:3cqw;border-radius:50% 50% 50% 0;background:var(--ink);opacity:0;pointer-events:none}
+.swatch .sw-tag{position:absolute;left:50%;top:calc(100% + 1.5cqw);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(var(--ink-rgb),.85);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:700 13px/1.2 'Baloo 2','Manrope',sans-serif;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translate(-50%,-12px) scale(.85);transform-origin:center top;transition:opacity .3s,transform .5s var(--ease);pointer-events:none}
+.swatch .sw-tag u{display:flex;gap:3px;text-decoration:none}
+.swatch .sw-tag u em{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.swatch:hover,.swatch.open{transform:scale(1.05);animation-play-state:running,paused}
+.swatch:hover i,.swatch.open i{transform:rotate(var(--r2)) translateY(-1.2cqw);box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.5),inset 0 0 0 .2cqw rgba(0,0,0,.08)}
+.swatch:hover i::before,.swatch.open i::before{opacity:1;transform:rotate(calc(-1 * var(--r2)))}
+.swatch:hover .ink,.swatch.open .ink{animation:inkOut .9s calc(.15s + var(--n) * 50ms) var(--ease) both}
+.swatch:hover .sw-tag,.swatch.open .sw-tag{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
+@keyframes fanOpen{from{transform:rotate(0deg)}}
+@keyframes nudge{0%,88%,100%{rotate:0deg}91%{rotate:-4deg}94%{rotate:3deg}97%{rotate:-1deg}}
+@keyframes inkOut{0%{opacity:0;transform:translate(0,0) rotate(-45deg) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(-45deg) scale(1.1)}}
 .vcard .foil{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;animation:sheen 5s 3s linear infinite;pointer-events:none}
 @keyframes floaty{50%{translate:0 -1.6cqw}}
 .tag{position:absolute;color:#fff;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(var(--ink-rgb),.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -580,7 +600,11 @@ html[data-theme=cream].nav-open .menu-toggle span,html[data-theme=cream] .nav-op
   .stage{max-width:100%}
   .tag.t1{right:2%;top:-4%}
   .tag.t2{left:2%;top:-4%}
-  .vcard{left:-3%;bottom:-8%;width:50%}
+  .vcard.v1{right:-7%;top:9%;width:30%}
+  .swatch{left:4%;bottom:-7%}
+  .swatch.open{transform:translateX(5cqw) scale(1.04)}
+  .swatch .sw-tag{left:112%;top:auto;bottom:3cqw;transform:translateX(-12px) scale(.85);transform-origin:left center}
+  .swatch.open .sw-tag,.swatch:hover .sw-tag{transform:none}
   .bands{height:130px;margin:-46px 0 -30px}
   .track{font-size:22px;gap:20px}
   .track span{gap:20px}
@@ -687,9 +711,26 @@ html[data-theme=cream].nav-open .menu-toggle span,html[data-theme=cream] .nav-op
         <div class="glowbox"><b>FLEX • VINYL</b><small>SUNBOARD • ACRYLIC</small></div>
         <div class="floor"></div>
       </div>
-      <div class="vcard">
+      <div class="vcard v1">
         <img src="assets/brand-card.webp" width="720" height="431" alt="">
         <span class="foil"></span>
+      </div>
+      <div class="swatch" id="swatch">
+        <i style="--sw:var(--c);--r:-44deg;--r2:-60deg;--n:0" data-l="C"></i>
+        <i style="--sw:var(--m);--r:-24deg;--r2:-32deg;--n:1" data-l="M"></i>
+        <i style="--sw:var(--y);--r:-4deg;--r2:-4deg;--n:2" data-l="Y"></i>
+        <i style="--sw:#14161F;--r:16deg;--r2:24deg;--n:3" data-l="K"></i>
+        <i style="--sw:var(--red);--r:36deg;--r2:52deg;--n:4" data-l="माँ"></i>
+        <b></b>
+        <span class="ink" style="--ink:var(--c);--x:-16cqw;--y:-30cqw;--n:0"></span>
+        <span class="ink" style="--ink:var(--m);--x:-6cqw;--y:-38cqw;--n:1"></span>
+        <span class="ink" style="--ink:var(--y);--x:5cqw;--y:-40cqw;--n:2"></span>
+        <span class="ink" style="--ink:#fff;--x:15cqw;--y:-34cqw;--n:3"></span>
+        <span class="ink" style="--ink:var(--red);--x:24cqw;--y:-22cqw;--n:4"></span>
+        <span class="ink" style="--ink:var(--m);--x:-22cqw;--y:-14cqw;--n:5"></span>
+        <span class="ink" style="--ink:var(--y);--x:20cqw;--y:-44cqw;--n:6"></span>
+        <span class="ink" style="--ink:var(--c);--x:30cqw;--y:-8cqw;--n:7"></span>
+        <span class="sw-tag"><u><em style="--ink:var(--c)"></em><em style="--ink:var(--m)"></em><em style="--ink:var(--y)"></em><em style="--ink:#fff"></em></u>हर रंग, बिल्कुल सही</span>
       </div>
       <span class="tag t1"><i style="--dot:var(--red)"></i>3D LED Letters</span>
       <span class="tag t2"><i style="--dot:var(--y)"></i>Glow Sign Board</span>
@@ -1140,6 +1181,8 @@ const MAP_NAME = 'Maa Printing And Advertising';               // the shop's nam
 
   // Hero: the shop wall tilts towards the cursor
   const stage = $('#stage'), wall = $('.wall', stage);
+  const fan = $('#swatch');
+  if (fan && matchMedia('(hover: none)').matches) fan.addEventListener('click', () => fan.classList.toggle('open'));
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
     tx = e.clientX - r.left; ty = e.clientY - r.top;
