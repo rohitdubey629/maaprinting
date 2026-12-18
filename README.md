@@ -15,6 +15,21 @@ Services shown: flex & banner printing, vinyl, sunboard, acrylic and glow sign b
 
 Nothing is stored on the website: every form opens WhatsApp with the message already written.
 
+## Logo and pictures
+
+All pictures are in the `assets/` folder:
+
+| File | Where it shows |
+| --- | --- |
+| `logo-light.webp` | Header (dark themes) and footer: the logo with white text |
+| `logo-dark.webp` | Header in the Cream theme: the logo with dark text |
+| `brand-card.webp` | The visiting card floating in the hero, beside the shop sign |
+| `waves-bg.webp` | Background of the Instagram band ("हमारा Latest काम देखें") |
+| `og-image.jpg` | The preview picture when the site link is shared on WhatsApp or Facebook |
+| `favicon.png`, `apple-touch-icon.png` | Browser tab icon and phone home-screen icon (the red माँ) |
+
+To change one, replace the file with a new one of the same name and shape.
+
 ## Colour themes
 
 The page has four colour themes:
