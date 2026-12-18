@@ -15,6 +15,22 @@ Services shown: flex & banner printing, vinyl, sunboard, acrylic and glow sign b
 
 Nothing is stored on the website: every form opens WhatsApp with the message already written.
 
+## Colour themes
+
+The page has four colour themes:
+
+| Theme | Look |
+| --- | --- |
+| `black` | Midnight black with red (the default) |
+| `navy` | Royal navy with gold |
+| `maroon` | Maroon with gold; the Quote buttons turn gold |
+| `cream` | Light cream hero and header; the darker sections in navy |
+
+Visitors can switch with the palette button in the header, and their choice is remembered on that device.
+
+- **Change the default:** edit `const THEME = 'black';` in the small script inside `<head>` at the top of `index.html`.
+- **Preview a theme without switching:** add `?theme=navy` (or `maroon`, `cream`) to the page address.
+
 ## Change the phone number, WhatsApp, Instagram or address
 
 At the top of the `<script>` near the end of `index.html`:
