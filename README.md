@@ -1,0 +1,42 @@
+# MAA Printing & Advertising: website
+
+A single-page static website for **MAA Printing & Advertising**, Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj.
+
+Services shown: flex & banner printing, vinyl, sunboard, acrylic and glow sign boards, 3D LED letters and neon signs, visiting / ID / invitation cards, photocopy and print-outs, design, photo editing and laser cutting.
+
+## What is on the page
+
+- **Hero** with a halftone (CMYK) dot background that reacts to the cursor, and an animated shop wall: lamps switch on, the red 3D "MAA" letters light up, a neon "OPEN" sign flickers on.
+- **Services**: eight cards. Each "Quote लें" button opens the quote form with that service already chosen.
+- **Board Studio**: the visitor types their shop name, picks a board type (Glow Sign, Acrylic, Sunboard, 3D LED, Neon, Flex), a colour and a size, and sees it on a shop front by day or by night. One button sends that board to WhatsApp for a quote.
+- **Visiting cards**: three sample cards that flip on tap or hover.
+- **Process** (4 steps), **Instagram** link, **quote form** that opens WhatsApp with the details filled in, address and map.
+- Floating WhatsApp and Call buttons; on phones a bottom bar with Call, WhatsApp and Quote.
+
+Nothing is stored on the website: every form opens WhatsApp with the message already written.
+
+## Change the phone number, WhatsApp, Instagram or address
+
+At the top of the `<script>` near the end of `index.html`:
+
+```js
+const PHONE = '+91 88960 80971';
+const WHATSAPP = '918896080971';                 // country code + number, digits only
+const INSTAGRAM = 'maaprintingandadvertising';
+const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
+```
+
+Every call button, WhatsApp link, Instagram link and the map use these values.
+
+## Run it on your computer
+
+Open `index.html` in a browser. No build step is needed.
+
+## Put it on GitHub Pages
+
+1. Push this folder to a GitHub repository.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+4. After a minute the site is live at `https://<your-user>.github.io/<repo-name>/`.
+
+To use your own domain, add it under **Settings → Pages → Custom domain** and point a CNAME record at `<your-user>.github.io`.
