@@ -39,10 +39,11 @@ At the top of the `<script>` near the end of `index.html`:
 const PHONE = '+91 88960 80971';
 const WHATSAPP = '918896080971';                 // country code + number, digits only
 const INSTAGRAM = 'maaprintingandadvertising';
-const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
+const MAP_LINK = 'https://maps.app.goo.gl/TFPzY5E8fziLNMPf6';  // "रास्ता देखें" buttons open this
+const MAP_PIN = '25.3708164,81.8371144';                       // latitude,longitude for the map on the page
 ```
 
-Every call button, WhatsApp link, Instagram link and the map use these values.
+Every call button, WhatsApp link, Instagram link and the map use these values. To get `MAP_PIN`, open the shop in Google Maps: the two numbers after `@` in the address bar are the latitude and longitude.
 
 ## Run it on your computer
 
