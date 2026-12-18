@@ -269,6 +269,7 @@ main{overflow-x:clip}
 .bs-wrap{position:absolute;left:0;right:0;top:9%;height:42%;display:flex;align-items:center;justify-content:center;z-index:3}
 .bs-board{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:width .5s var(--ease),height .5s var(--ease),background .5s,box-shadow .5s,border-color .5s;color:var(--t-fg);background:var(--t-bg)}
 .bs-name{display:block;white-space:nowrap;font:400 40px/1 'Anton','Baloo 2',sans-serif;letter-spacing:.02em;transition:color .5s,text-shadow .5s}
+.bs-tag[hidden]{display:none!important}
 .bs-tag{display:block;white-space:nowrap;margin-top:.5em;font-weight:800;letter-spacing:.08em;transition:color .5s}
 .bs-board .bolt{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa1ab 55%,#5b6069);box-shadow:0 1px 2px rgba(0,0,0,.4);display:none}
 .bolt.b1{top:7px;left:7px}.bolt.b2{top:7px;right:7px}.bolt.b3{bottom:7px;left:7px}.bolt.b4{bottom:7px;right:7px}
@@ -300,18 +301,51 @@ main{overflow-x:clip}
 [data-mat=flex] .bs-board{border-radius:2px;background:linear-gradient(100deg,rgba(255,255,255,.12),transparent 30%,rgba(0,0,0,.08) 60%,rgba(255,255,255,.08)),var(--t-bg);box-shadow:0 10px 18px rgba(0,0,0,.3);animation:wave 5s ease-in-out infinite;transform-origin:50% 0}
 [data-mat=flex] .bolt{display:block;width:12px;height:12px;background:radial-gradient(circle,var(--t-bg) 30%,#c9ccd2 34%,#8d929b 60%,transparent 64%);box-shadow:none}
 @keyframes wave{0%,100%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(4deg) skewX(-.6deg)}}
+/* ACP panel with raised letters */
+[data-mat=acp] .bs-board{border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),rgba(0,0,0,.28) calc(20% - 2px) calc(20% - 1px),rgba(255,255,255,.3) calc(20% - 1px) 20%),linear-gradient(180deg,color-mix(in srgb,var(--t-bg) 80%,#fff),var(--t-bg) 50%,color-mix(in srgb,var(--t-bg) 82%,#000));box-shadow:0 12px 22px rgba(0,0,0,.32)}
+[data-mat=acp] .bs-name,[data-mat=acp] .bs-tag{color:var(--t-fg)}
+[data-mat=acp] .bs-name{text-shadow:1px 1px 0 color-mix(in srgb,var(--t-fg) 72%,#000),2px 2px 0 color-mix(in srgb,var(--t-fg) 62%,#000),3px 3px 0 color-mix(in srgb,var(--t-fg) 52%,#000),6px 8px 10px rgba(0,0,0,.4)}
+.night[data-mat=acp] .bs-name{text-shadow:1px 1px 0 color-mix(in srgb,var(--t-fg) 72%,#000),2px 2px 0 color-mix(in srgb,var(--t-fg) 62%,#000),3px 3px 0 color-mix(in srgb,var(--t-fg) 52%,#000),0 0 14px color-mix(in srgb,var(--t-fg) 75%,transparent),0 0 40px color-mix(in srgb,var(--t-fg) 45%,transparent)}
+/* LED display (scrolling dot matrix) */
+[data-mat=display] .bs-board{background:#070707;border:8px solid #1c1d22;border-radius:6px;overflow:hidden;box-shadow:0 12px 22px rgba(0,0,0,.4)}
+[data-mat=display] .bs-board::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 1.5px,#070707 2.1px) 0 0/5px 5px;pointer-events:none}
+[data-mat=display] .bs-name{color:var(--t-led);filter:brightness(1.25) saturate(1.2);text-shadow:0 0 4px #fff,0 0 8px var(--t-led),0 0 18px var(--t-led)}
+.night[data-mat=display] .bs-board{box-shadow:0 0 50px var(--t-glow),0 12px 22px rgba(0,0,0,.4)}
+.bs-name.scroll{animation:ledScroll linear infinite}
+@keyframes ledScroll{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+/* Vinyl letters on a glass window */
+[data-mat=vinyl] .bs-board{border:7px solid #9aa0a8;border-radius:4px;background:linear-gradient(180deg,rgba(195,220,238,.62),rgba(140,175,200,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 20px rgba(0,0,0,.25)}
+[data-mat=vinyl] .sheen{display:block;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.5) 22%,transparent 28%,transparent 56%,rgba(255,255,255,.32) 59%,transparent 63%)}
+[data-mat=vinyl] .bs-name,[data-mat=vinyl] .bs-tag{color:var(--t-vin)}
+[data-mat=vinyl] .bs-name{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.night[data-mat=vinyl] .bs-board{background:linear-gradient(180deg,rgba(255,228,175,.92),rgba(255,196,120,.78));box-shadow:0 0 50px rgba(255,200,120,.35),0 10px 20px rgba(0,0,0,.25)}
+.night[data-mat=acp] .spill,.night[data-mat=display] .spill{opacity:1}
+
+/* Custom colours */
+.swatches .sw-custom{background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7be,#007aff,#af52de,#ff2d55,#ff3b30)}
+.custom-colors{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+.custom-colors.open{display:grid}
+.cc{display:flex;align-items:center;gap:12px;cursor:pointer}
+.cc input{flex:none;width:46px;height:46px;padding:0;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:none;cursor:pointer;overflow:hidden}
+.cc input::-webkit-color-swatch-wrapper{padding:0}
+.cc input::-webkit-color-swatch{border:0;border-radius:9px}
+.cc input::-moz-color-swatch{border:0;border-radius:9px}
+.cc b{display:block;font-size:13.5px;font-weight:700;color:#E3E5EC;font-family:'Baloo 2',sans-serif}
+.cc code{font:600 12.5px/1 ui-monospace,Menlo,monospace;color:#9EA2B3;text-transform:uppercase}
+.day-night.on-facade{position:absolute;left:14px;bottom:14px;z-index:4;padding:4px;background:rgba(9,11,18,.72);border-color:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.day-night.on-facade button{padding:7px 13px;font-size:13px}
 .mat-info{margin-top:18px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .mat-info .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,197,49,.14);color:var(--gold)}
 .mat-info b{display:block;font-size:16px}
 .mat-info span{font-family:'Baloo 2',sans-serif;font-weight:600;color:#B9BCCA}
-.size-tag{position:absolute;right:14px;top:14px;z-index:4;padding:7px 12px;border-radius:999px;background:rgba(9,11,18,.7);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.size-tag{position:absolute;right:14px;bottom:14px;z-index:4;padding:7px 12px;border-radius:999px;background:rgba(9,11,18,.7);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(8px)}
 
 /* Theme colours for the board */
-[data-theme=red]{--t-bg:#E3261C;--t-fg:#fff;--t-glow:rgba(255,80,60,.55);--t-neon:#ff3355;--t-led:#ff3b2e}
-[data-theme=navy]{--t-bg:#13265F;--t-fg:#fff;--t-glow:rgba(90,150,255,.5);--t-neon:#38c6ff;--t-led:#4aa8ff}
-[data-theme=gold]{--t-bg:#FFC531;--t-fg:#13265F;--t-glow:rgba(255,200,80,.55);--t-neon:#ffd23f;--t-led:#ffc531}
-[data-theme=green]{--t-bg:#0F7A4A;--t-fg:#fff;--t-glow:rgba(60,220,140,.5);--t-neon:#39ff9c;--t-led:#2fe08a}
-[data-theme=black]{--t-bg:#111216;--t-fg:#FFC531;--t-glow:rgba(255,200,80,.45);--t-neon:#ff2bd6;--t-led:#f4f4f4}
+[data-theme=red]{--t-bg:#E3261C;--t-fg:#fff;--t-glow:rgba(255,80,60,.55);--t-neon:#ff3355;--t-led:#ff3b2e;--t-vin:#E3261C}
+[data-theme=navy]{--t-bg:#13265F;--t-fg:#fff;--t-glow:rgba(90,150,255,.5);--t-neon:#38c6ff;--t-led:#4aa8ff;--t-vin:#13265F}
+[data-theme=gold]{--t-bg:#FFC531;--t-fg:#13265F;--t-glow:rgba(255,200,80,.55);--t-neon:#ffd23f;--t-led:#ffc531;--t-vin:#B57A00}
+[data-theme=green]{--t-bg:#0F7A4A;--t-fg:#fff;--t-glow:rgba(60,220,140,.5);--t-neon:#39ff9c;--t-led:#2fe08a;--t-vin:#0F7A4A}
+[data-theme=black]{--t-bg:#111216;--t-fg:#FFC531;--t-glow:rgba(255,200,80,.45);--t-neon:#ff2bd6;--t-led:#f4f4f4;--t-vin:#111216}
 
 /* ============ Cards ============ */
 .cards-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
@@ -491,7 +525,11 @@ footer{background:#06070C;color:#9EA2B3;font-size:14.5px;overflow:hidden}
   .track .hi{font-size:20px}
   .svcs{grid-template-columns:1fr}
   .svc.wide{grid-column:auto}
-  .mats{grid-template-columns:repeat(2,1fr)}
+  .mats{gap:6px}
+  .mats button{padding:10px 9px}
+  .mats button b{font-size:13px}
+  .mats button span{font-size:11.5px}
+  .custom-colors{grid-template-columns:1fr}
   .facade{aspect-ratio:4/4}
   .fan{height:360px}
   .vc{width:min(300px,76%)}
@@ -699,25 +737,24 @@ footer{background:#06070C;color:#9EA2B3;font-size:14.5px;overflow:hidden}
           <button type="button" data-mat="led" aria-pressed="false"><b>3D LED</b><span>3D अक्षर</span></button>
           <button type="button" data-mat="neon" aria-pressed="false"><b>Neon</b><span>नियॉन</span></button>
           <button type="button" data-mat="flex" aria-pressed="false"><b>Flex</b><span>फ्लेक्स</span></button>
+          <button type="button" data-mat="acp" aria-pressed="false"><b>ACP</b><span>ACP + 3D अक्षर</span></button>
+          <button type="button" data-mat="display" aria-pressed="false"><b>LED Display</b><span>चलते अक्षर</span></button>
+          <button type="button" data-mat="vinyl" aria-pressed="false"><b>Glass Vinyl</b><span>शीशे पर</span></button>
         </div>
       </div>
-      <div class="row2 rv" style="--d:3">
-        <div>
-          <span class="ctl-label" id="col-label">रंग</span>
-          <div class="swatches" role="group" aria-labelledby="col-label">
-            <button type="button" data-theme="red" style="--sw:#E3261C" aria-pressed="true" aria-label="Red"></button>
-            <button type="button" data-theme="navy" style="--sw:#13265F" aria-pressed="false" aria-label="Navy blue"></button>
-            <button type="button" data-theme="gold" style="--sw:#FFC531" aria-pressed="false" aria-label="Yellow"></button>
-            <button type="button" data-theme="green" style="--sw:#0F7A4A" aria-pressed="false" aria-label="Green"></button>
-            <button type="button" data-theme="black" style="--sw:#111216" aria-pressed="false" aria-label="Black"></button>
-          </div>
+      <div class="rv" style="--d:3">
+        <span class="ctl-label" id="col-label">रंग</span>
+        <div class="swatches" role="group" aria-labelledby="col-label">
+          <button type="button" data-theme="red" style="--sw:#E3261C" aria-pressed="true" aria-label="Red"></button>
+          <button type="button" data-theme="navy" style="--sw:#13265F" aria-pressed="false" aria-label="Navy blue"></button>
+          <button type="button" data-theme="gold" style="--sw:#FFC531" aria-pressed="false" aria-label="Yellow"></button>
+          <button type="button" data-theme="green" style="--sw:#0F7A4A" aria-pressed="false" aria-label="Green"></button>
+          <button type="button" data-theme="black" style="--sw:#111216" aria-pressed="false" aria-label="Black"></button>
+          <button type="button" class="sw-custom" data-theme="custom" aria-pressed="false" aria-label="अपना रंग चुनें" title="अपना रंग चुनें"></button>
         </div>
-        <div>
-          <span class="ctl-label" id="dn-label">कब देखें</span>
-          <div class="day-night" role="group" aria-labelledby="dn-label">
-            <button type="button" data-night="0" aria-pressed="true">☀ दिन</button>
-            <button type="button" data-night="1" aria-pressed="false">☾ रात</button>
-          </div>
+        <div class="custom-colors" id="custom-colors">
+          <label class="cc"><input type="color" id="bs-bg" value="#7B1FA2"><span><b>Board का रंग</b><code id="bs-bg-hex">#7B1FA2</code></span></label>
+          <label class="cc"><input type="color" id="bs-fg" value="#FFFFFF"><span><b>अक्षर का रंग</b><code id="bs-fg-hex">#FFFFFF</code></span></label>
         </div>
       </div>
       <div class="row2 rv" style="--d:4">
@@ -733,6 +770,10 @@ footer{background:#06070C;color:#9EA2B3;font-size:14.5px;overflow:hidden}
     <div class="preview rv" id="bs-preview" data-mat="glow" data-theme="red" style="--d:2">
       <div class="facade" id="facade">
         <span class="size-tag" id="bs-size">8 × 3 ft</span>
+        <div class="day-night on-facade" role="group" aria-label="दिन या रात में देखें">
+          <button type="button" data-night="0" aria-pressed="true">☀ दिन</button>
+          <button type="button" data-night="1" aria-pressed="false">☾ रात</button>
+        </div>
         <div class="spill"></div>
         <div class="lamp-arm"></div>
         <div class="lamp-light"></div>
@@ -1034,8 +1075,28 @@ const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
     led: ['3D LED Letters', 'उभरे हुए 3D अक्षर, पीछे LED, showroom वाला look।'],
     neon: ['Neon Sign', 'Neon जैसी चमक, cafe, salon और gift shop के लिए।'],
     flex: ['Flex Banner', 'सबसे जल्दी बनने वाला, offer, opening और event के लिए।'],
+    acp: ['ACP Board + 3D Letters', 'ACP sheet पर उभरे हुए अक्षर, showroom और office के लिए।'],
+    display: ['LED Display Board', 'चलते हुए LED अक्षर, नाम और offer दूर से दिखते हैं।'],
+    vinyl: ['Glass Vinyl', 'शीशे के दरवाज़े और window पर vinyl के अक्षर।'],
   };
   const THEMES = { red: 'Red', navy: 'Navy blue', gold: 'Yellow', green: 'Green', black: 'Black' };
+  const inBg = $('#bs-bg'), inFg = $('#bs-fg');
+  const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  const CUSTOM_VARS = ['--t-bg', '--t-fg', '--t-glow', '--t-neon', '--t-led', '--t-vin'];
+  const applyColours = () => {
+    const custom = pv.dataset.theme === 'custom';
+    $('#custom-colors').classList.toggle('open', custom);
+    if (!custom) { CUSTOM_VARS.forEach((v) => pv.style.removeProperty(v)); return; }
+    const bg = inBg.value.toUpperCase(), fg = inFg.value.toUpperCase();
+    // Letters glow in their own colour on LED, neon and display boards; a lit box glows in the board colour.
+    const lit = ['led', 'neon', 'display', 'acp'].includes(pv.dataset.mat) ? fg : bg;
+    const set = { '--t-bg': bg, '--t-fg': fg, '--t-glow': hexA(lit, 0.55), '--t-neon': fg, '--t-led': fg, '--t-vin': bg };
+    for (const k in set) pv.style.setProperty(k, set[k]);
+    $('#bs-bg-hex').textContent = bg; $('#bs-fg-hex').textContent = fg;
+  };
+  const colourName = () => pv.dataset.theme === 'custom'
+    ? 'अपना रंग (board ' + inBg.value.toUpperCase() + ', अक्षर ' + inFg.value.toUpperCase() + ')'
+    : THEMES[pv.dataset.theme];
   const pv = $('#bs-preview'), facade = $('#facade'), board = $('#bs-board');
   const outName = $('#bs-out-name'), outTag = $('#bs-out-tag');
   const inName = $('#bs-name'), inTag = $('#bs-tag'), inW = $('#bs-w'), inH = $('#bs-h');
@@ -1049,11 +1110,30 @@ const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
     let bw = maxW, bh = bw / ar;
     if (bh > maxH) { bh = maxH; bw = bh * ar; }
     board.style.width = bw + 'px'; board.style.height = bh + 'px';
-    outName.textContent = inName.value.trim() || 'आपकी दुकान';
-    outTag.textContent = inTag.value.trim();
-    outTag.hidden = !outTag.textContent;
-    // Fit the name to the board
+    const name = inName.value.trim() || 'आपकी दुकान', tag = inTag.value.trim();
     const padX = bw * 0.1, avail = bw - padX * 2;
+    outName.classList.remove('scroll');
+    if (pv.dataset.mat === 'display') {
+      // One line of LEDs: name and the second line run across the board together.
+      outName.textContent = tag ? name + '  •  ' + tag : name;
+      outTag.hidden = true;
+      let fs = Math.min(bh * 0.55, 120);
+      outName.style.fontSize = fs + 'px';
+      if (reduce) {
+        const sw = outName.scrollWidth; if (sw > avail) outName.style.fontSize = fs * avail / sw + 'px';
+        return;
+      }
+      const dist = bw / 2 + outName.scrollWidth / 2;
+      outName.style.setProperty('--from', dist + 'px');
+      outName.style.setProperty('--to', -dist + 'px');
+      outName.style.animationDuration = (2 * dist / Math.max(90, bw * 0.4)).toFixed(2) + 's';
+      outName.classList.add('scroll');
+      return;
+    }
+    outName.textContent = name;
+    outTag.textContent = tag;
+    outTag.hidden = !tag;
+    // Fit the name to the board
     let fs = Math.min(bh * (outTag.hidden ? 0.52 : 0.42), 140);
     outName.style.fontSize = fs + 'px';
     for (let i = 0; i < 3; i++) { const sw = outName.scrollWidth; if (sw > avail) { fs *= avail / sw; outName.style.fontSize = fs + 'px'; } }
@@ -1061,16 +1141,19 @@ const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
     outTag.style.fontSize = ts + 'px';
     const tw = outTag.scrollWidth; if (tw > avail) outTag.style.fontSize = Math.max(8, ts * avail / tw) + 'px';
   };
-  const pick = (attr, value) => {
-    $$('[data-' + attr + ']', $('.controls')).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
+  const pick = (group, attr, value) => {
+    $$(group + ' [data-' + attr + ']').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
   };
   $$('.mats [data-mat]').forEach((b) => b.addEventListener('click', () => {
-    pv.dataset.mat = b.dataset.mat; pick('mat', b.dataset.mat);
+    pv.dataset.mat = b.dataset.mat; pick('.mats', 'mat', b.dataset.mat);
     $('#mat-title').textContent = MATS[b.dataset.mat][0]; $('#mat-text').textContent = MATS[b.dataset.mat][1];
-    layout();
+    applyColours(); layout();
   }));
-  $$('.swatches [data-theme]').forEach((b) => b.addEventListener('click', () => { pv.dataset.theme = b.dataset.theme; pick('theme', b.dataset.theme); }));
-  $$('.day-night [data-night]').forEach((b) => b.addEventListener('click', () => { pv.classList.toggle('night', b.dataset.night === '1'); pick('night', b.dataset.night); }));
+  $$('.swatches [data-theme]').forEach((b) => b.addEventListener('click', () => {
+    pv.dataset.theme = b.dataset.theme; pick('.swatches', 'theme', b.dataset.theme); applyColours();
+  }));
+  [inBg, inFg].forEach((el) => el.addEventListener('input', applyColours));
+  $$('.day-night [data-night]').forEach((b) => b.addEventListener('click', () => { pv.classList.toggle('night', b.dataset.night === '1'); pick('.day-night', 'night', b.dataset.night); }));
   [inName, inTag, inW, inH].forEach((el) => el.addEventListener('input', layout));
   new ResizeObserver(layout).observe(facade);
   document.fonts?.ready.then(layout);
@@ -1082,7 +1165,7 @@ const ADDRESS_FOR_MAP = 'Mama Bhanja Ka Talab, Baswar Road, Naini, Prayagraj';
       'नाम: ' + (inName.value.trim() || '-'),
     ];
     if (inTag.value.trim()) lines.push('नीचे की लाइन: ' + inTag.value.trim());
-    lines.push('Size: ' + num(inW, 1, 60, 8) + ' × ' + num(inH, 1, 30, 3) + ' ft', 'रंग: ' + THEMES[pv.dataset.theme]);
+    lines.push('Size: ' + num(inW, 1, 60, 8) + ' × ' + num(inH, 1, 30, 3) + ' ft', 'रंग: ' + colourName());
     openWa(lines.join('\n'));
   });
 

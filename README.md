@@ -8,7 +8,7 @@ Services shown: flex & banner printing, vinyl, sunboard, acrylic and glow sign b
 
 - **Hero** with a halftone (CMYK) dot background that reacts to the cursor, and an animated shop wall: lamps switch on, the red 3D "MAA" letters light up, a neon "OPEN" sign flickers on.
 - **Services**: eight cards. Each "Quote लें" button opens the quote form with that service already chosen.
-- **Board Studio**: the visitor types their shop name, picks a board type (Glow Sign, Acrylic, Sunboard, 3D LED, Neon, Flex), a colour and a size, and sees it on a shop front by day or by night. One button sends that board to WhatsApp for a quote.
+- **Board Studio**: the visitor types their shop name, picks one of nine board types (Glow Sign, Acrylic, Sunboard, 3D LED letters, Neon, Flex, ACP with 3D letters, a scrolling LED Display, vinyl on glass), a ready colour or their own board and letter colours, and a size, and sees it on a shop front by day or by night. One button sends that board to WhatsApp for a quote.
 - **Visiting cards**: three sample cards that flip on tap or hover.
 - **Process** (4 steps), **Instagram** link, **quote form** that opens WhatsApp with the details filled in, address and map.
 - Floating WhatsApp and Call buttons; on phones a bottom bar with Call, WhatsApp and Quote.
